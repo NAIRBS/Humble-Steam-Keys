@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Game key shelf</title>
+<meta name="claude:search" content="A dark, modern catalogue of spare PC game keys from Humble Choice and other Humble bundles, for giving away or trading. Each game shows its Steam cover, screenshots, short description, genres, review count and Steam retail price, with links to Steam, SteamDB and Barter.vg. Search, filter by bundle or genre, sort by price or popularity, and pick games to copy as a trade list. Like a game library or trading inventory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#0c0f15;--s1:#151a23;--s2:#1d2430;--ink:#eef1f6;--soft:#a9b0bd;--edge:#6d7587;--hair:#262d3a;
+--hot:#ff6b4a;--hotink:#1a0a05;--chip:#f4f1ea;--good:#6fdc9f;--mid:#f0c75e;--bad:#ff9a8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;font-size-adjust:.52;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,select,input{font:inherit;font-size:16px;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif}
+.band{padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+header{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--hair)}
+.wall{position:absolute;inset:-10% -5%;z-index:-2;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;transform:rotate(-6deg);transform-origin:60% 40%}
+.wall i{display:block;aspect-ratio:560/262;border-radius:10px;background:var(--s2) 0 0/100% auto no-repeat}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(120% 90% at 0% 100%,var(--bg) 30%,transparent 75%),
+ linear-gradient(90deg,var(--bg) 22%,rgb(12 15 21 / .82) 55%,rgb(12 15 21 / .45))}
+.hero{padding-block:clamp(48px,8vw,112px) clamp(36px,5vw,64px)}
+.kicker{display:inline-block;font-size:14px;font-weight:600;color:var(--hot);background:rgb(255 107 74 / .12);border:1px solid rgb(255 107 74 / .35);padding:4px 12px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(38px,6.4vw,64px);line-height:1.02;font-weight:800;margin:0 0 16px;max-width:11ch;letter-spacing:-.02em}
+.lede{max-width:46ch;margin:0 0 32px;color:var(--soft);font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;max-width:760px}
+.fig{background:rgb(21 26 35 / .75);backdrop-filter:blur(10px);border:1px solid var(--hair);border-radius:14px;padding:14px 16px}
+.fig b{display:block;font:800 clamp(26px,3.4vw,34px)/1.1 Sora,Inter,sans-serif}
+.fig b.hl{color:var(--hot)}
+.fig span{color:var(--soft);font-size:14px}
+
+.bar{position:sticky;top:0;z-index:5;background:rgb(12 15 21 / .86);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);padding-block:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl input[type=search],.ctl select{height:44px;border:1px solid var(--edge);border-radius:12px;background:var(--s1)}
+.ctl input[type=search]{flex:1 1 240px;padding:0 14px}
+.ctl input::placeholder{color:var(--soft)}
+.ctl select{appearance:none;-webkit-appearance:none;padding:0 42px 0 12px;flex:0 1 auto;max-width:100%;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a9b0bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.ctl select option{background:var(--s1);color:var(--ink)}
+.dd{position:relative;flex:0 1 auto;max-width:100%}
+.ddb{height:44px;max-width:100%;border:1px solid var(--edge);border-radius:12px;background-color:var(--s1);padding:0 42px 0 12px;cursor:pointer;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a9b0bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.ddb[aria-expanded=true]{border-color:var(--hot)}
+.ddl{position:absolute;top:calc(100% + 6px);left:0;z-index:10;margin:0;padding:6px;list-style:none;min-width:100%;width:max-content;max-width:calc(100vw - 32px);overflow-y:auto;overscroll-behavior:contain;background:var(--s1);border:1px solid var(--edge);border-radius:12px;box-shadow:0 18px 40px rgb(0 0 0 / .55)}
+.ddl:focus-visible{outline:none}
+.ddl li{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer}
+.ddl li.act{background:var(--s2);outline:2px solid var(--hot);outline-offset:-2px}
+.ddl li[aria-selected=true]{color:var(--hot);font-weight:600}
+@media (forced-colors:active){.ddl li.act{outline:2px solid Highlight}}
+
+.chk{display:flex;align-items:center;gap:8px;height:44px;padding:0 4px;cursor:pointer;white-space:nowrap}
+.chk input,.pick input{width:20px;height:20px;accent-color:var(--hot)}
+.count{color:var(--soft);font-size:14px;margin:18px 0 14px}
+
+main{padding-block:8px 120px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:18px}
+.card{background:var(--s1);border:1px solid var(--hair);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;content-visibility:auto;contain-intrinsic-size:auto 380px}
+.card.picked{box-shadow:inset 0 0 0 2px var(--hot)}
+.card .open{all:unset;cursor:pointer;display:flex;flex-direction:column;flex:1}
+.card .open:focus-visible{outline:3px solid var(--hot);outline-offset:-3px}
+.thumb{position:relative;background:var(--s2)}
+.pic{display:block;aspect-ratio:560/262;background:var(--s2) 0 0/100% auto no-repeat}
+.thumb .ph{aspect-ratio:560/262;display:grid;place-items:center;padding:12px;text-align:center;font-weight:600;color:var(--soft);background:linear-gradient(135deg,var(--s2),var(--hair))}
+.price{position:absolute;right:10px;bottom:-14px;background:var(--chip);color:#111;font-weight:700;padding:4px 10px;border-radius:9px;font-size:15px;box-shadow:0 6px 16px rgb(0 0 0 / .45)}
+.price s{font-weight:500;color:#555;margin-right:5px;font-size:13px}
+.price.sale{background:var(--hot);color:var(--hotink)}.price.sale s{color:#4a1d12}
+.body{padding:18px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:17px;line-height:1.25;font-weight:600}
+.meta{font-size:13px;color:var(--soft)}
+.rev{font-size:13px;font-weight:600}
+.r-good{color:var(--good)}.r-mid{color:var(--mid)}.r-bad{color:var(--bad)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;background:var(--s2);border:1px solid var(--hair);border-radius:7px;padding:1px 8px;color:#d5dae3}
+.pick{display:flex;align-items:center;gap:8px;border-top:1px solid var(--hair);padding:0 14px;min-height:44px;cursor:pointer;font-size:14px;color:var(--soft)}
+.card.picked .pick{color:var(--ink)}
+.dupe{position:absolute;left:10px;top:10px;background:rgb(12 15 21 / .85);border:1px solid var(--hot);color:var(--ink);font-size:13px;font-weight:600;padding:2px 8px;border-radius:7px}
+
+dialog{border:1px solid var(--hair);border-radius:18px;padding:0;width:min(880px,calc(100% - 24px));max-height:90dvh;overscroll-behavior:contain;background:var(--s1);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .6);backdrop-filter:blur(3px)}
+.dhead{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:20px 20px 6px}
+.dhead h2{margin:0;font-size:clamp(22px,3.5vw,30px);line-height:1.1;letter-spacing:-.01em}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--s2);cursor:pointer;font-size:18px;flex:none}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:12px 20px}
+.shots i{flex:0 0 min(86%,600px);aspect-ratio:16/9;border-radius:12px;scroll-snap-align:start;background:var(--s2) 0 0/100% auto no-repeat}
+.dbody{padding:6px 20px 24px;display:grid;gap:16px}
+.dbody p{margin:0;color:#d5dae3}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.facts div{background:var(--s2);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--edge);text-decoration:none;font-weight:600}
+.links a.main{background:var(--hot);border-color:var(--hot);color:var(--hotink)}
+.note{background:rgb(240 199 94 / .12);border:1px solid rgb(240 199 94 / .4);border-radius:12px;padding:8px 12px;font-size:14px}
+
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:6;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));background:rgb(21 26 35 / .94);backdrop-filter:blur(14px);border-top:1px solid var(--hair);padding-block:10px;translate:0 110%}
+.tray.on{translate:0 0}
+.tray .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tray button{min-height:44px;padding:0 18px;border-radius:12px;cursor:pointer;font-weight:600}
+.tray .go{background:var(--hot);border:0;color:var(--hotink)}
+.tray .clr{background:transparent;border:1px solid var(--edge)}
+.snap{margin-top:20px;max-width:760px;background:rgb(21 26 35 / .75);backdrop-filter:blur(10px);border:1px solid var(--hair);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--soft)}
+.snap p{margin:0}.snap p+p{margin-top:4px}
+.snap .when{color:var(--ink);font-size:15px}.snap .when b{color:var(--hot)}
+
+@media (prefers-reduced-motion:no-preference){
+  .card{transition:translate .18s,border-color .18s}
+  .card:hover{translate:0 -3px;border-color:var(--edge)}
+  .tray{transition:translate .22s}
+  dialog[open]{transition:opacity .2s,translate .2s;@starting-style{opacity:0;translate:0 8px}}
+}
+@media (forced-colors:active){.card.picked{outline:2px solid Mark}.price{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <span class="kicker">Free to a good home · Open to trades</span>
+    <h1>Game key shelf</h1>
+    <p class="lede">Spare Steam keys from Humble Choice and other Humble bundles. Open any game for screenshots, details and links.</p>
+    <div class="figs" id="figs"><div class="fig"><b>…</b><span>Loading games</span></div></div>
+    <div class="snap">
+      <p class="when"><b>Snapshot taken 22 December 2026.</b> Prices and details don't update by themselves.</p>
+      <p>Prices are Steam US full retail prices. A key usually trades for much less than that. Descriptions, images and review counts come from the Steam store. A few games are no longer sold on Steam and have no details.</p>
+    </div>
+  </div>
+</header>
+
+<div class="bar band">
+  <div class="wrap">
+    <div class="ctl" role="search">
+      <input type="search" id="q" placeholder="Search games, genres, developers" aria-label="Search games">
+      <select id="bundle" aria-label="Bundle"><option value="">All bundles</option></select>
+      <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+      <select id="sort" aria-label="Sort">
+        <option value="new">Newest bundle first</option>
+        <option value="old">Oldest bundle first</option>
+        <option value="price">Highest price</option>
+        <option value="popular">Most reviewed</option>
+        <option value="rating">Best reviewed</option>
+        <option value="name">Name A–Z</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="onlyPicked"> Picked only</label>
+    </div>
+  </div>
+</div>
+
+<main class="band" id="main">
+  <div class="wrap">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="grid"></div>
+  </div>
+</main>
+
+
+<div class="tray band" id="tray">
+  <div class="wrap">
+    <span id="trayText"></span>
+    <span>
+      <button class="clr" id="clear" type="button">Clear</button>
+      <button class="go" id="copy" type="button">Copy list</button>
+    </span>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dTitle" closedby="any"></dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = c => '$' + (c / 100).toFixed(2);
+const pct = g => g.reviews && g.positive != null ? Math.round(100 * g.positive / g.reviews) : null;
+const count = g => g.reviews || g.recs || 0;
+// each game has one image strip: cover (560x262) then up to 3 screenshots (560x315)
+const pic = (g, k) => { const H = 262 + 315 * (g.shots || 0), off = k ? 262 + 315 * (k - 1) : 0;
+  return `background-image:url(s/${+g.appid}.jpg);background-position:0 ${k ? (100 * off / (H - 315)).toFixed(3) : 0}%`; };
+let games = [], picked = new Set();
+try { picked = new Set(JSON.parse(localStorage.getItem('shelf-picked') || '[]')); } catch (e) {}
+const savePicked = () => { try { localStorage.setItem('shelf-picked', JSON.stringify([...picked])); } catch (e) {} };
+
+const steamUrl = g => g.appid ? `https://store.steampowered.com/app/${g.appid}/` : `https://store.steampowered.com/search/?term=${encodeURIComponent(g.name)}`;
+const priceHtml = g => g.free ? 'Free' : g.price ? (g.off ? `<s>${usd(g.price)}</s>${usd(g.now)}` : usd(g.price)) : '';
+const revHtml = g => {
+  const p = pct(g), n = count(g);
+  if (p != null) {
+    const cls = p >= 80 ? 'r-good' : p >= 60 ? 'r-mid' : 'r-bad';
+    return `<span class="rev ${cls}">${p}% positive</span> <span class="meta">· ${n.toLocaleString()} reviews</span>`;
+  }
+  return n ? `<span class="meta">${n.toLocaleString()} Steam reviews</span>` : '';
+};
+
+function card(g) {
+  const dup = games.filter(x => x.appid && x.appid === g.appid).length;
+  const pr = priceHtml(g);
+  return `<article class="card${picked.has(g.i) ? ' picked' : ''}">
+    <button class="open" type="button" data-i="${g.i}" aria-label="Details for ${esc(g.name)}">
+      <div class="thumb">${g.img ? `<i class="pic" style="${pic(g, 0)}"></i>` : `<div class="ph">${esc(g.name)}</div>`}
+        ${dup > 1 ? `<span class="dupe">×${dup} copies</span>` : ''}
+        ${pr ? `<span class="price${g.off ? ' sale' : ''}">${pr}</span>` : ''}</div>
+      <div class="body">
+        <h3>${esc(g.name)}</h3>
+        <div class="meta">${esc(g.bundle)}${g.type === 'dlc' ? ' · DLC' : ''}</div>
+        <div>${revHtml(g)}</div>
+        <div class="tags">${(g.genres || []).slice(0, 3).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      </div>
+    </button>
+    <label class="pick"><input type="checkbox" data-pick="${g.i}" ${picked.has(g.i) ? 'checked' : ''}> Pick for trade list</label>
+  </article>`;
+}
+
+function visible() {
+  const q = $('q').value.trim().toLowerCase(), b = $('bundle').value, ge = $('genre').value, s = $('sort').value;
+  const list = games.filter(g =>
+    (!b || g.bundle === b) && (!ge || (g.genres || []).includes(ge)) && (!$('onlyPicked').checked || picked.has(g.i)) &&
+    (!q || [g.name, g.steam_name, g.bundle, ...(g.genres || []), ...(g.dev || [])].join(' ').toLowerCase().includes(q)));
+  const by = {
+    new: (a, c) => c.when.localeCompare(a.when) || a.name.localeCompare(c.name),
+    old: (a, c) => a.when.localeCompare(c.when) || a.name.localeCompare(c.name),
+    price: (a, c) => (c.price || 0) - (a.price || 0),
+    popular: (a, c) => count(c) - count(a),
+    rating: (a, c) => ((pct(c) ?? -1) - (pct(a) ?? -1)) || count(c) - count(a),
+    name: (a, c) => a.name.localeCompare(c.name)
+  };
+  return list.sort(by[s]);
+}
+
+function render() {
+  const list = visible();
+  $('grid').innerHTML = list.map(card).join('') || '<p>No games match.</p>';
+  $('count').textContent = `Showing ${list.length} of ${games.length} keys`;
+  const pk = games.filter(g => picked.has(g.i));
+  $('tray').classList.toggle('on', pk.length > 0);
+  $('tray').inert = pk.length === 0;
+  $('trayText').textContent = `${pk.length} picked · ${usd(pk.reduce((t, g) => t + (g.price || 0), 0))} retail`;
+}
+
+function openGame(i) {
+  const g = games.find(x => x.i === i), d = $('dlg');
+  const shots = Array.from({length: g.shots || 0}, (_, n) => `<i role="img" aria-label="Screenshot ${n + 1} of ${esc(g.name)}" style="${pic(g, n + 1)}"></i>`).join('');
+  const p = pct(g), n = count(g);
+  const facts = [
+    ['Steam price', g.free ? 'Free' : g.price ? (g.off ? `${usd(g.now)} on sale (${usd(g.price)} usually)` : usd(g.price)) : 'Not on sale'],
+    ['Reviews', p != null ? `${p}% positive (${n.toLocaleString()})` : n ? `${n.toLocaleString()} reviews` : '—'],
+    ['Released', g.released || '—'],
+    ['Developer', (g.dev || []).join(', ') || '—'],
+    ['From', g.bundle]
+  ];
+  const q = encodeURIComponent(g.steam_name || g.name);
+  d.innerHTML = `<div class="dhead"><div><h2 id="dTitle">${esc(g.name)}</h2>
+      <div class="meta">${esc((g.genres || []).join(' · '))}${g.type === 'dlc' ? ' · DLC, needs the base game' : ''}</div></div>
+      <button class="x" type="button" id="dClose" aria-label="Close">✕</button></div>
+    ${shots ? `<div class="shots">${shots}</div>` : g.img ? `<div class="shots"><i class="pic" style="${pic(g, 0)};flex:0 0 min(86%,600px);border-radius:12px"></i></div>` : ''}
+    <div class="dbody">
+      <p>${g.desc ? esc(g.desc) : 'This game is no longer listed on the Steam store, so there are no details for it.'}</p>
+      ${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}
+      <div class="facts">${facts.map(([k, v]) => `<div><b>${k}</b>${esc(v)}</div>`).join('')}</div>
+      <div class="links">
+        <a class="main" href="${steamUrl(g)}" target="_blank" rel="noopener">Steam page</a>
+        ${g.appid ? `<a href="https://steamdb.info/app/${g.appid}/" target="_blank" rel="noopener">SteamDB price history</a>
+        <a href="https://barter.vg/steam/app/${g.appid}/" target="_blank" rel="noopener">Barter.vg</a>` : ''}
+        <a href="https://isthereanydeal.com/search/?q=${q}" target="_blank" rel="noopener">IsThereAnyDeal</a>
+      </div>
+    </div>`;
+  d.showModal();
+  $('dClose').addEventListener('click', () => d.close());
+}
+
+// Custom dropdown that always opens downward; the hidden native <select> keeps the value.
+function dropdown(sel) {
+  const wrap = document.createElement('div'), btn = document.createElement('button'), list = document.createElement('ul');
+  wrap.className = 'dd'; btn.type = 'button'; btn.className = 'ddb'; btn.id = sel.id + '-btn';
+  btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+  list.className = 'ddl'; list.id = sel.id + '-list'; list.setAttribute('role', 'listbox'); list.tabIndex = -1; list.hidden = true;
+  list.setAttribute('aria-label', sel.getAttribute('aria-label')); btn.setAttribute('aria-controls', list.id);
+  sel.hidden = true; sel.after(wrap); wrap.append(btn, list);
+  let act = 0;
+  const sync = () => { const t = sel.selectedOptions[0]?.textContent || ''; btn.textContent = t; btn.setAttribute('aria-label', `${sel.getAttribute('aria-label')}: ${t}`); };
+  const setAct = i => {
+    const items = list.children; if (!items.length) return;
+    act = Math.max(0, Math.min(items.length - 1, i));
+    [...items].forEach((li, j) => li.classList.toggle('act', j === act));
+    list.setAttribute('aria-activedescendant', items[act].id);
+    items[act].scrollIntoView({block: 'nearest'});
+  };
+  const close = (refocus = true) => { if (list.hidden) return; list.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); };
+  const open = () => {
+    list.innerHTML = [...sel.options].map((o, i) => `<li role="option" id="${sel.id}-o${i}" aria-selected="${o.selected}">${esc(o.textContent)}</li>`).join('');
+    list.style.left = '0px';
+    const r = btn.getBoundingClientRect();
+    list.style.maxHeight = Math.max(220, innerHeight - r.bottom - 20) + 'px';
+    list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    const over = r.left + list.offsetWidth - (document.documentElement.clientWidth - 16);
+    if (over > 0) list.style.left = -Math.min(over, r.left - 16) + 'px';
+    list.focus(); setAct(sel.selectedIndex);
+  };
+  const pick = i => { sel.selectedIndex = i; sel.dispatchEvent(new Event('input')); sync(); close(); };
+  btn.addEventListener('click', () => list.hidden ? open() : close());
+  btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick([...list.children].indexOf(li)); });
+  list.addEventListener('pointermove', e => { const li = e.target.closest('li'); if (li) { const i = [...list.children].indexOf(li); if (i !== act) { act = i; [...list.children].forEach((x, j) => x.classList.toggle('act', j === i)); list.setAttribute('aria-activedescendant', li.id); } } });
+  list.addEventListener('keydown', e => {
+    const k = e.key, n = list.children.length;
+    if (k === 'ArrowDown') setAct(act + 1); else if (k === 'ArrowUp') setAct(act - 1);
+    else if (k === 'Home') setAct(0); else if (k === 'End') setAct(n - 1);
+    else if (k === 'PageDown') setAct(act + 8); else if (k === 'PageUp') setAct(act - 8);
+    else if (k === 'Enter' || k === ' ') pick(act);
+    else if (k === 'Escape') close();
+    else if (k === 'Tab') { close(false); return; }
+    else if (k.length === 1) { const i = [...list.children].findIndex((li, j) => j > act && li.textContent.toLowerCase().startsWith(k.toLowerCase())); if (i >= 0) setAct(i); else return; }
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) close(false); });
+  sync();
+  return sync;
+}
+
+function boot(data) {
+  games = data;
+  const bundles = [...new Map(games.map(g => [g.bundle, g.when])).entries()].sort((a, b) => b[1].localeCompare(a[1]));
+  $('bundle').insertAdjacentHTML('beforeend', bundles.map(([b]) => `<option>${esc(b)}</option>`).join(''));
+  const genres = [...new Set(games.flatMap(g => g.genres || []))].sort();
+  $('genre').insertAdjacentHTML('beforeend', genres.map(t => `<option>${esc(t)}</option>`).join(''));
+  const total = games.reduce((t, g) => t + (g.price || 0), 0);
+  $('figs').innerHTML = [[games.length, 'keys on the shelf'], ['$' + Math.round(total / 100).toLocaleString(), 'combined Steam price', 1],
+    [games.filter(g => g.choice).length, 'from Humble Choice'], [bundles.length, 'bundles since 2019']]
+    .map(([v, l, hl]) => `<div class="fig"><b${hl ? ' class="hl"' : ''}>${esc(v)}</b><span>${l}</span></div>`).join('');
+  $('wall').innerHTML = games.filter(g => g.img).sort((a, b) => count(b) - count(a)).slice(0, 48)
+    .map(g => `<i style="${pic(g, 0)}"></i>`).join('');
+  for (const id of ['bundle', 'genre', 'sort']) dropdown($(id));
+  render();
+}
+
+$('grid').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) openGame(+b.dataset.i); });
+$('grid').addEventListener('change', e => {
+  const c = e.target.closest('[data-pick]'); if (!c) return;
+  const i = +c.dataset.pick; c.checked ? picked.add(i) : picked.delete(i); savePicked();
+  c.closest('.card').classList.toggle('picked', c.checked);
+  if ($('onlyPicked').checked) render(); else { const pk = games.filter(g => picked.has(g.i));
+    $('tray').classList.toggle('on', pk.length > 0); $('tray').inert = pk.length === 0;
+    $('trayText').textContent = `${pk.length} picked · ${usd(pk.reduce((t, g) => t + (g.price || 0), 0))} retail`; }
+});
+for (const id of ['q', 'bundle', 'genre', 'sort', 'onlyPicked']) $(id).addEventListener('input', render);
+// close only on clicks truly outside the dialog box (not inside its padding)
+$('dlg').addEventListener('click', e => {
+  const r = $('dlg').getBoundingClientRect();
+  if (e.target === $('dlg') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('dlg').close();
+});
+$('clear').addEventListener('click', () => { picked.clear(); savePicked(); render(); });
+$('copy').addEventListener('click', async () => {
+  const text = games.filter(g => picked.has(g.i)).map(g => `${g.name} — ${steamUrl(g)}`).join('\n');
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied'; }
+  catch (e) { $('copy').textContent = 'Copy blocked'; }
+  setTimeout(() => $('copy').textContent = 'Copy list', 1600);
+});
+addEventListener('claude:export', e => e.detail.setRows('#grid', visible().map(g => ({
+  Game: g.name, Bundle: g.bundle, 'Steam price': g.price ? usd(g.price) : '', Reviews: count(g) || '',
+  Genres: (g.genres || []).join(', '), Steam: steamUrl(g), Picked: picked.has(g.i) ? 'yes' : ''}))));
+
+fetch('data.json').then(r => r.json()).then(boot)
+  .catch(() => { $('figs').innerHTML = '<div class="fig"><span>Could not load the game list.</span></div>'; });
+}
+</script>
+</body>
+</html>
