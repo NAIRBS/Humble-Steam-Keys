@@ -1,5 +1,7 @@
 # Humble Steam Keys
 
+**Browse the shelf: https://nairbs.github.io/Humble-Steam-Keys/**
+
 A browsable shelf of spare Steam keys from Humble Choice and other Humble bundles, for giveaways and trades. Each game has its Steam cover, screenshots, description, genres, Steam price and review count, with links to Steam, SteamDB, Barter.vg and IsThereAnyDeal.
 
 The site is a static page in `site/`. GitHub Actions deploys it to GitHub Pages on every push to `main` that changes `site/` (see `.github/workflows/pages.yml`). It can also be run by hand from the Actions tab.
