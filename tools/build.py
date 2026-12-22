@@ -22,8 +22,17 @@ def when(bundle):
         return f"{m.group(2)}-{MONTHS.index(m.group(1).lower()) + 1:02d}"
     return EXTRA.get(bundle, "")
 
+# Reuse ids from the last build: visitors' saved picks refer to them, so they must not shift.
+data_path = root / "site/data.json"
+old = json.loads(data_path.read_text(encoding="utf-8")) if data_path.exists() else []
+ids = {(g["name"], g["bundle"]): g["i"] for g in old}
+next_id = max(ids.values(), default=-1) + 1
+
 out = []
-for i, r in enumerate(rows):
+for r in rows:
+    i = ids.get((r["name"], r["bundle"]))
+    if i is None:
+        i, next_id = next_id, next_id + 1
     appid = matches.get(r["name"], {}).get("id")
     d = details.get(str(appid), {}) if appid else {}
     g = {"i": i, "name": r["name"], "bundle": r["bundle"], "when": when(r["bundle"]),

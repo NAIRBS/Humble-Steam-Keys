@@ -2311,32 +2311,6 @@
   "rating": null,
   "shots": 3
  },
- "1637320": {
-  "ok": true,
-  "name": "Dome Keeper",
-  "type": "game",
-  "desc": "Defend against waves of alien monsters in this unique roguelike action miner. Dig for resources, collect useful gadgets, and upgrade equipment to increase odds of survival – just hurry back before your dome is destroyed!",
-  "genres": [
-   "Action",
-   "Adventure",
-   "Indie",
-   "Simulation"
-  ],
-  "dev": [
-   "Bippinbits"
-  ],
-  "released": "Sep 27, 2022",
-  "free": false,
-  "price": 1799,
-  "now": 179,
-  "off": 90,
-  "meta": null,
-  "recs": 19805,
-  "reviews": null,
-  "positive": null,
-  "rating": null,
-  "shots": 3
- },
  "1644940": {
   "ok": true,
   "name": "Loddlenaut",
@@ -4290,30 +4264,6 @@
   "off": 60,
   "meta": 81,
   "recs": 4288,
-  "reviews": null,
-  "positive": null,
-  "rating": null,
-  "shots": 3
- },
- "365450": {
-  "ok": true,
-  "name": "Hacknet",
-  "type": "game",
-  "desc": "Hacknet is an immersive, terminal-based hacking simulator for PC. Dive down a rabbit hoIe as you follow the instructions of a recently deceased hacker, whose death may not have been the accident the media reports.",
-  "genres": [
-   "Indie",
-   "Simulation"
-  ],
-  "dev": [
-   "Team Fractal Alligator"
-  ],
-  "released": "Aug 12, 2015",
-  "free": false,
-  "price": 999,
-  "now": 149,
-  "off": 85,
-  "meta": 82,
-  "recs": 17029,
   "reviews": null,
   "positive": null,
   "rating": null,

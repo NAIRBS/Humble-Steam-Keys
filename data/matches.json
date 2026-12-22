@@ -1645,33 +1645,6 @@
    ]
   ]
  },
- "Dome Keeper": {
-  "id": 1637320,
-  "steam_name": "Dome Keeper",
-  "score": 1.0,
-  "cands": [
-   [
-    1637320,
-    "Dome Keeper"
-   ],
-   [
-    4331610,
-    "Dome Keeper: The Lost Keepers"
-   ],
-   [
-    2150000,
-    "Dome Keeper Soundtrack"
-   ],
-   [
-    2152440,
-    "Dome Keeper: Engineer Gear Pack"
-   ],
-   [
-    2380060,
-    "Dome Keeper: Assessor Gear Pack"
-   ]
-  ]
- },
  "InfraSpace": {
   "id": 1511460,
   "steam_name": "InfraSpace",
@@ -5644,29 +5617,6 @@
    [
     290510,
     "GNOG"
-   ]
-  ]
- },
- "Hacknet": {
-  "id": 365450,
-  "steam_name": "Hacknet",
-  "score": 1.0,
-  "cands": [
-   [
-    521840,
-    "Hacknet - Labyrinths"
-   ],
-   [
-    408710,
-    "Hacknet Official Soundtrack"
-   ],
-   [
-    365450,
-    "Hacknet"
-   ],
-   [
-    612210,
-    "Hacknet - Labyrinths Official Soundtrack"
    ]
   ]
  },
