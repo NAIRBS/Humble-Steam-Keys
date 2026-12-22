@@ -34,7 +34,9 @@ header::after{content:"";position:absolute;inset:0;z-index:-1;background:
 .kicker{display:inline-block;font-size:14px;font-weight:600;color:var(--hot);background:rgb(255 107 74 / .12);border:1px solid rgb(255 107 74 / .35);padding:4px 12px;border-radius:99px;margin-bottom:18px}
 h1{font-size:clamp(38px,6.4vw,64px);line-height:1.02;font-weight:800;margin:0 0 16px;max-width:11ch;letter-spacing:-.02em}
 .lede{max-width:46ch;margin:0 0 32px;color:var(--soft);font-size:17px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;max-width:760px}
+.figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:760px}
+.fig{grid-column:span 2}.fig:nth-child(n+4){grid-column:span 3}
+@media(max-width:480px){.figs{gap:8px}.figs .fig{padding:12px}}
 .fig{background:rgb(21 26 35 / .75);backdrop-filter:blur(10px);border:1px solid var(--hair);border-radius:14px;padding:14px 16px}
 .fig b{display:block;font:800 clamp(26px,3.4vw,34px)/1.1 Sora,Inter,sans-serif}
 .fig b.hl{color:var(--hot)}
@@ -136,7 +138,7 @@ dialog::backdrop{background:rgb(0 0 0 / .6);backdrop-filter:blur(3px)}
     <div class="figs" id="figs"><div class="fig"><b>…</b><span>Loading games</span></div></div>
     <div class="snap">
       <p class="when"><b>Snapshot taken 22 December 2026.</b> Prices and details don't update by themselves.</p>
-      <p>Prices are Steam US full retail prices. A key usually trades for much less than that. Descriptions, images and review counts come from the Steam store. A few games are no longer sold on Steam and have no details.</p>
+      <p>Prices are Steam US prices, with any discounts from that day. A key usually trades for much less than that. Descriptions, images and review counts come from the Steam store. A few games are no longer sold on Steam and have no details.</p>
     </div>
   </div>
 </header>
@@ -340,9 +342,11 @@ function boot(data) {
   $('bundle').insertAdjacentHTML('beforeend', bundles.map(([b]) => `<option>${esc(b)}</option>`).join(''));
   const genres = [...new Set(games.flatMap(g => g.genres || []))].sort();
   $('genre').insertAdjacentHTML('beforeend', genres.map(t => `<option>${esc(t)}</option>`).join(''));
-  const total = games.reduce((t, g) => t + (g.price || 0), 0);
-  $('figs').innerHTML = [[games.length, 'keys on the shelf'], ['$' + Math.round(total / 100).toLocaleString(), 'combined Steam price', 1],
-    [games.filter(g => g.choice).length, 'from Humble Choice'], [bundles.length, 'bundles since 2019']]
+  const full = games.reduce((t, g) => t + (g.price || 0), 0);
+  const sale = games.reduce((t, g) => t + (g.now ?? g.price ?? 0), 0);
+  const dollars = c => '$' + Math.round(c / 100).toLocaleString();
+  $('figs').innerHTML = [[games.length, 'keys on the shelf'], [games.filter(g => g.choice).length, 'from Humble Choice'], [bundles.length, 'bundles since 2019'],
+    [dollars(full), 'total at full Steam price'], [dollars(sale), 'total at sale prices, 22 Dec 2026', 1]]
     .map(([v, l, hl]) => `<div class="fig"><b${hl ? ' class="hl"' : ''}>${esc(v)}</b><span>${l}</span></div>`).join('');
   $('wall').innerHTML = games.filter(g => g.img).sort((a, b) => count(b) - count(a)).slice(0, 48)
     .map(g => `<i style="${pic(g, 0)}"></i>`).join('');
